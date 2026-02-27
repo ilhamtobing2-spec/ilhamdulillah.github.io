@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR | Premium Menswear</title>
+    
+    <!-- Google Fonts untuk tampilan premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1a1a1a;
+            --text-light: #666666;
+            --accent: #000000;
+            --gray-light: #f4f4f4;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: 500; }
+        .italic { font-style: italic; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=2071&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: white;
+            color: black;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid white;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-black {
+            background-color: var(--accent);
+            color: white;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-black:hover {
+            background-color: white;
+            color: var(--accent);
+        }
+
+        /* --- KATEGORI / INTRO --- */
+        .intro {
+            background-color: var(--gray-light);
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .intro-img, .intro-text {
+            flex: 1 1 400px;
+        }
+
+        .intro-img img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-text {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .intro-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- PRODUK --- */
+        .products-header {
+            margin-bottom: 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #f0f0f0;
+            aspect-ratio: 3/4;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .product-info .price {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .add-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            width: 100%;
+            padding: 10px;
+            background: black;
+            color: white;
+            border: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .product-card:hover .add-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- ABOUT --- */
+        .about-section {
+            background-color: #111;
+            color: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .about-content p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        /* --- CONTACT --- */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-bottom-color: black;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0a0a0a;
+            color: #666;
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                right: -100%;
+                background-color: white;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                padding: 40px 0;
+                transition: 0.4s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; }
+            
+            .intro-text { padding: 40px 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">NOIR.</a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span>&#9776;</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#collection">Collection</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="uppercase italic">New Arrival 2024</p>
+            <h1>Elegance is an Attitude</h1>
+            <a href="#collection" class="btn">Lihat Koleksi</a>
+        </div>
+    </section>
+
+    <!-- INTRO / FEATURED -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="intro">
+                <div class="intro-img">
+                    <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=1887&auto=format&fit=crop" alt="Model Fashion">
+                </div>
+                <div class="intro-text">
+                    <p class="uppercase">The Essence</p>
+                    <h2>Modern Classic<br>For The Bold</h2>
+                    <p>Kami menciptakan pakaian untuk pria yang menghargai kualitas, detail, dan kesederhanaan yang berkelas. Setiap jahitan menceritakan kisah tentang tradisi yang dipadukan dengan inovasi modern.</p>
+                    <a href="#about" class="btn btn-black">Baca Cerita Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT COLLECTION -->
+    <section id="collection" class="section-padding" style="background-color: #fafafa;">
+        <div class="container">
+            <div class="products-header text-center">
+                <p class="uppercase">Fall / Winter</p>
+                <h2>Koleksi Terbaru</h2>
+            </div>
+
+            <div class="product-grid">
+                <!-- Produk 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop" alt="Jaket Kulit">
+                    </div>
+                    <div class="product-info">
+                        <h3>Signature Leather Jacket</h3>
+                        <span class="price">Rp 2.450.000</span>
+                        <button class="add-btn" onclick="addToCart('Signature Leather Jacket')">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=2070&auto=format&fit=crop" alt="Kemeja Putih">
+                    </div>
+                    <div class="product-info">
+                        <h3>Oxford Cotton Shirt</h3>
+                        <span class="price">Rp 850.000</span>
+                        <button class="add-btn" onclick="addToCart('Oxford Cotton Shirt')">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=1998&auto=format&fit=crop" alt="Celana Wool">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tailored Wool Trousers</h3>
+                        <span class="price">Rp 1.200.000</span>
+                        <button class="add-btn" onclick="addToCart('Tailored Wool Trousers')">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=1935&auto=format&fit=crop" alt="Blazer">
+                    </div>
+                    <div class="product-info">
+                        <h3>Midnight Blazer</h3>
+                        <span class="price">Rp 1.850.000</span>
+                        <button class="add-btn" onclick="addToCart('Midnight Blazer')">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 60px;">
+                <a href="#" class="btn btn-black">Lihat Semua Produk</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT BRAND -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <p class="uppercase" style="color: #aaa;">Tentang NOIR</p>
+                    <h2>Komitmen Kami<br>Pada Kualitas</h2>
+                    <p>Didirikan pada tahun 2024, NOIR lahir dari kebutuhan akan fashion pria yang tidak lekang waktu. Kami percaya bahwa kemewahan sejati terletak pada kesederhanaan dan bahan berkualitas tinggi.</p>
+                    <p>Setiap produk kami dirancang di Jakarta dan diproduksi dengan standar ethical sourcing yang ketat, memastikan bahwa gaya Anda tidak mengorbankan etika.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop" alt="Tentang Brand" style="filter: grayscale(100%);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="products-header text-center">
+                <p class="uppercase">Hubungi Kami</p>
+                <h2>Ada Pertanyaan?</h2>
+            </div>
+            
+            <div class="contact-wrapper">
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Alamat Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Pesan Anda" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-black" style="width: 100%;">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+            <p>&copy; 2024 NOIR Menswear. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Close mobile menu on click
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add to Cart Simulation
+        function addToCart(productName) {
+            alert(productName + " telah ditambahkan ke keranjang belanja Anda.");
+        }
+
+        // Contact Form Simulation
+        function submitForm(e) {
+            e.preventDefault();
+            alert("Terima kasih! Pesan Anda telah kami terima. Tim kami akan menghubungi Anda segera.");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
